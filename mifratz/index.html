@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<title>מפרץ ההרפתקאות</title>
+<meta name="description" content="יובל ועלמה יוצאות למשימות הצלה במפרץ ההרפתקאות">
+<meta name="theme-color" content="#6cc6ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="מפרץ ההרפתקאות">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&family=Rubik:wght@500;700&display=swap">
+<!--STYLE--><link rel="stylesheet" href="src/style.css"><!--/STYLE-->
+</head>
+<body>
+<div id="app"></div>
+<!--SCRIPTS-->
+<script>window.M = {};</script>
+<script src="src/art.js"></script>
+<script src="src/scenes.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/games.js"></script>
+<script src="src/app.js"></script>
+<!--/SCRIPTS-->
+<script>
+  // עבודה בלי אינטרנט (רק כשהדף רץ מאתר אמיתי, לא בתוך מסגרת)
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && window.top === window.self) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+/* מפרץ ההרפתקאות – עולם ים ושמש: תכלת של מים, חול חם, אדום של סירת הצלה */
+:root {
+  --sky: #8fd6ff; --sky-hi: #e2f6ff;
+  --sea: #1e9bd7; --sea-deep: #0d5f9c;
+  --sand: #ffe2a8; --sand-deep: #f2c46d;
+  --rescue: #ff5a4e; --rescue-dark: #c9372d;
+  --sun: #ffd23d; --sun-dark: #e0a91a;
+  --ink: #12385e; --ink-soft: #4d6d8c;
+  --card: #ffffff; --card-edge: #c6e3f5;
+  --font-display: 'Fredoka', 'Rubik', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-body: 'Rubik', 'Varela Round', system-ui, sans-serif;
+  color-scheme: light;
+}
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; }
+body {
+  margin: 0; overflow: hidden; font-family: var(--font-body); color: var(--ink);
+  background: linear-gradient(180deg, var(--sky) 0%, var(--sky-hi) 55%, var(--sea) 55.1%, var(--sea-deep) 100%);
+  -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+button { font-family: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+button:focus-visible { outline: 4px solid var(--sun); outline-offset: 3px; }
+#app { position: relative; height: 100%; overflow: hidden; }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+
+/* ---------- כפתורים ---------- */
+.btn {
+  font-family: var(--font-display); font-weight: 700; font-size: clamp(22px, 3.6vmin, 32px);
+  padding: 14px 30px; border-radius: 999px; background: var(--rescue); color: #fff;
+  box-shadow: 0 6px 0 var(--rescue-dark), 0 10px 18px rgba(18, 56, 94, .2);
+  display: inline-flex; align-items: center; gap: 10px; transition: transform .08s;
+}
+.btn:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--rescue-dark); }
+.btn.sun { background: var(--sun); color: var(--ink); box-shadow: 0 6px 0 var(--sun-dark), 0 10px 18px rgba(18, 56, 94, .2); }
+.btn.white { background: #fff; color: var(--ink); box-shadow: 0 6px 0 var(--card-edge), 0 10px 18px rgba(18, 56, 94, .15); }
+.icon-btn {
+  width: 58px; height: 58px; border-radius: 50%; background: rgba(255, 255, 255, .92);
+  box-shadow: 0 4px 0 var(--card-edge), 0 6px 14px rgba(18, 56, 94, .18);
+  display: grid; place-items: center; font-size: 26px; flex: none;
+}
+.icon-btn:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--card-edge); }
+.icon-btn svg { width: 30px; height: 30px; }
+
+/* ---------- סרגל עליון ---------- */
+.hud {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; gap: 12px;
+  padding-top: calc(env(safe-area-inset-top, 0px) + 12px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  pointer-events: none;
+}
+.hud > * { pointer-events: auto; }
+.hud .grow { flex: 1; }
+.pill {
+  background: rgba(255, 255, 255, .92); border-radius: 999px; padding: 6px 16px 6px 8px; display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--font-display); font-weight: 700; font-size: 26px; box-shadow: 0 4px 0 var(--card-edge); font-variant-numeric: tabular-nums;
+}
+.pill .ico { width: 38px; height: 38px; display: grid; place-items: center; }
+.pill .ico svg { width: 100%; height: 100%; }
+.meter { flex: 1; max-width: 340px; height: 22px; border-radius: 999px; background: rgba(255, 255, 255, .7); box-shadow: inset 0 0 0 3px #fff; overflow: hidden; position: relative; }
+.meter i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 999px; background: linear-gradient(90deg, var(--sun), #ff9f43); transition: width .3s; }
+[dir="rtl"] .meter i { inset: 0 0 0 auto; }
+.avatar { width: 58px; height: 58px; border-radius: 50%; background: #fff; overflow: hidden; box-shadow: 0 4px 0 var(--card-edge); display: flex; justify-content: center; flex: none; }
+.avatar svg { height: 100%; width: auto; }
+.avatar.two svg { width: 50%; height: auto; margin-top: 8px; }
+
+/* ---------- מסך פתיחה ---------- */
+.title-scene { position: absolute; inset: 0; z-index: 0; }
+.title-scene svg { width: 100%; height: 100%; display: block; }
+.title-scene::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(226, 246, 255, .75), rgba(226, 246, 255, 0) 65%); }
+.title-wrap {
+  position: relative; z-index: 1; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: clamp(10px, 2.4vmin, 26px); padding-block: calc(env(safe-area-inset-top, 0px) + 16px) calc(env(safe-area-inset-bottom, 0px) + 16px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.logo { margin: 0; text-align: center; line-height: .95; font-family: var(--font-display); font-weight: 700; text-wrap: balance; }
+.logo small { display: block; font-size: clamp(20px, 3.4vmin, 30px); color: #fff; letter-spacing: .04em; text-shadow: 0 2px 0 var(--sea-deep); margin-bottom: 4px; }
+.logo span {
+  font-size: clamp(46px, 10vmin, 104px); color: #fff; display: inline-block;
+  -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill;
+  text-shadow: 0 6px 0 var(--rescue), 0 10px 0 var(--rescue-dark), 0 16px 22px rgba(18, 56, 94, .35);
+  animation: float 4s ease-in-out infinite;
+}
+@keyframes float { 50% { transform: translateY(-8px) rotate(-1.5deg); } }
+.who { margin: 0; font-size: clamp(22px, 3.8vmin, 34px); font-weight: 700; color: var(--ink); background: rgba(255, 255, 255, .85); padding: 6px 22px; border-radius: 999px; }
+.heroes { display: flex; gap: clamp(10px, 2.4vmin, 26px); justify-content: center; flex-wrap: wrap; }
+.hero-card {
+  width: clamp(130px, 24vmin, 230px); border-radius: 30px; background: rgba(255, 255, 255, .94); padding: 10px 10px 12px;
+  box-shadow: 0 8px 0 var(--card-edge), 0 14px 26px rgba(18, 56, 94, .22); display: flex; flex-direction: column; align-items: center; gap: 4px;
+  transition: transform .15s;
+}
+.hero-card:hover { transform: translateY(-4px) rotate(-1deg); }
+.hero-card:active { transform: translateY(4px); box-shadow: 0 3px 0 var(--card-edge); }
+.hero-card .pics { display: flex; justify-content: center; align-items: flex-end; height: clamp(150px, 30vmin, 280px); width: 100%; }
+.hero-card .pics svg { height: 100%; width: auto; }
+.hero-card.both .pics svg { height: 92%; margin-inline: -8%; }
+.hero-card b { font-family: var(--font-display); font-size: clamp(24px, 4.2vmin, 38px); }
+.hero-card.yuval b { color: #b2546d; } .hero-card.alma b { color: #c8673f; } .hero-card.both b { color: var(--rescue); }
+
+/* ---------- מפה ---------- */
+.map-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.spot { cursor: pointer; }
+.spot .bob { animation: bob 2.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.spot:nth-of-type(2n) .bob { animation-delay: -1.3s; }
+.spot:hover .ring, .spot:focus-visible .ring { stroke: var(--sun); stroke-width: 10; }
+.spot:focus { outline: none; }
+@keyframes bob { 50% { transform: translateY(-10px); } }
+.chip-bubble {
+  position: absolute; z-index: 15; bottom: calc(env(safe-area-inset-bottom, 0px) + 14px); display: flex; align-items: flex-end; gap: 6px;
+  left: 50%; transform: translateX(-50%); width: max-content; max-width: min(460px, calc(100% - 32px)); pointer-events: none;
+  animation: bubble-out .6s 7s forwards;
+}
+@keyframes bubble-out { to { opacity: 0; transform: translateX(-50%) translateY(30px); } }
+.chip-bubble .pupbox { width: clamp(90px, 15vmin, 140px); flex: none; animation: bob 2.2s ease-in-out infinite; }
+.bubble { background: #fff; border-radius: 26px; padding: 12px 20px; font-size: clamp(18px, 3vmin, 26px); font-weight: 700; box-shadow: 0 6px 0 var(--card-edge); margin-bottom: 40px; text-wrap: balance; line-height: 1.3; }
+.cert-btn { position: absolute; z-index: 16; left: 50%; transform: translateX(-50%); bottom: calc(env(safe-area-inset-bottom, 0px) + 20px); }
+.cert-btn.btn { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 50% { transform: translateX(-50%) scale(1.07); } }
+
+/* ---------- משחק canvas ---------- */
+canvas.game { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.target-pill .ico svg { width: 30px; height: 38px; }
+.hint {
+  position: absolute; z-index: 18; left: 50%; top: 22%; transform: translateX(-50%); background: rgba(255, 255, 255, .95); border-radius: 26px;
+  padding: 12px 24px; font-size: clamp(20px, 3.4vmin, 30px); font-weight: 700; box-shadow: 0 6px 0 var(--card-edge); text-align: center;
+  max-width: calc(100% - 32px); text-wrap: balance; pointer-events: none; animation: pop .35s cubic-bezier(.2, 1.5, .4, 1) both;
+}
+@keyframes pop { from { transform: translateX(-50%) scale(.6); opacity: 0; } }
+
+/* ---------- חוף המטמון / מחבואים ---------- */
+.board {
+  position: relative; z-index: 1; flex: 1; display: grid; gap: clamp(8px, 2vmin, 22px); align-content: center; justify-content: center;
+  grid-template-columns: repeat(3, minmax(0, clamp(96px, 22vmin, 210px)));
+  padding-block: calc(env(safe-area-inset-top, 0px) + 90px) calc(env(safe-area-inset-bottom, 0px) + 20px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.cell { position: relative; aspect-ratio: 1; max-width: 100%; }
+.cell .found { position: absolute; inset: 8% 8% 18%; display: grid; place-items: center; }
+.cell .found svg { width: 100%; height: 100%; }
+.cell:not(.open) .found { visibility: hidden; }
+.cell .cover { position: absolute; inset: 0; transition: transform .55s cubic-bezier(.3, 1.4, .5, 1), opacity .5s; z-index: 2; }
+.cell .cover svg { width: 100%; height: 100%; display: block; }
+.cell.open .cover.dig { transform: translateY(30%) scale(1.15, .35); opacity: 0; }
+.cell.open .cover.slide { transform: translate(-38%, 22%) rotate(-14deg) scale(.82); }
+.cell.open .found { animation: popup .6s cubic-bezier(.2, 1.6, .4, 1) both; }
+@keyframes popup { from { transform: translateY(40%) scale(.2); opacity: 0; } }
+.cell:not(.open) .cover:hover { transform: rotate(-3deg) scale(1.04); }
+.cell.shake .cover { animation: shake .4s; }
+@keyframes shake { 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+.slots { display: flex; gap: 6px; }
+.slots .slot { width: 46px; height: 46px; border-radius: 14px; background: rgba(255, 255, 255, .55); box-shadow: inset 0 0 0 3px #fff; display: grid; place-items: center; transition: background .3s; }
+.slots .slot svg { width: 86%; height: 86%; opacity: .25; filter: grayscale(1); transition: all .4s; }
+.slots .slot.on { background: #fff; }
+.slots .slot.on svg { opacity: 1; filter: none; transform: scale(1.1); }
+.bg-beach { position: absolute; inset: 0; z-index: 0; }
+.bg-beach svg { width: 100%; height: 100%; display: block; }
+
+/* ---------- ניצחון ---------- */
+.win {
+  position: absolute; inset: 0; z-index: 40; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(8px, 2vmin, 18px);
+  background: radial-gradient(circle at 50% 40%, rgba(255, 248, 210, .97), rgba(143, 214, 255, .96) 70%);
+  padding-block: calc(env(safe-area-inset-top, 0px) + 16px) calc(env(safe-area-inset-bottom, 0px) + 16px);
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  animation: fade .4s both;
+}
+@keyframes fade { from { opacity: 0; } }
+.win h2 { margin: 0 0 10px; font-family: var(--font-display); font-size: clamp(36px, 7.4vmin, 74px); color: var(--rescue); -webkit-text-stroke: 2px #fff; paint-order: stroke fill; text-align: center; text-wrap: balance; line-height: 1.05; }
+.win p { margin: 0; font-size: clamp(20px, 3.4vmin, 30px); font-weight: 700; text-align: center; text-wrap: balance; max-width: 30ch; }
+.win .stage { display: flex; align-items: flex-end; justify-content: center; height: clamp(170px, 36vmin, 340px); gap: 0; }
+.win .stage > * { height: 100%; flex: none; }
+.win .stage svg { height: 100%; width: auto; display: block; }
+.win .stage .pupbox { height: 48%; align-self: flex-end; }
+.win .stage .pupbox svg { height: 100%; }
+.win .medal { height: 70%; animation: spin-in .9s cubic-bezier(.2, 1.4, .4, 1) both; }
+@keyframes spin-in { from { transform: scale(0) rotate(-200deg); } }
+.win .jump { animation: jump .9s ease-in-out infinite; }
+.win .jump:nth-child(3) { animation-delay: -.45s; }
+@keyframes jump { 50% { transform: translateY(-14px); } }
+.stars-row { display: flex; gap: 4px; justify-content: center; }
+.stars-row svg { width: clamp(36px, 6vmin, 54px); height: auto; animation: spin-in .6s both; }
+.confetti { position: absolute; inset: 0; z-index: 41; pointer-events: none; width: 100%; height: 100%; }
+.cert { background: #fff; border-radius: 32px; padding: clamp(14px, 3vmin, 30px) clamp(16px, 4vmin, 44px); box-shadow: 0 10px 0 var(--sun-dark), 0 0 0 8px var(--sun) inset; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 100%; }
+.cert .medals { display: flex; gap: 8px; }
+.cert .medals svg { width: clamp(52px, 9vmin, 86px); height: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

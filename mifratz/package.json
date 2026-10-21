@@ -1,0 +1,9 @@
+{
+  "name": "mifratz",
+  "private": true,
+  "version": "1.0.0",
+  "description": "מפרץ ההרפתקאות – משחק הרפתקאות ליובל ועלמה",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
