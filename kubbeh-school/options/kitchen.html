@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>אופציה 3 · מטבח · בית הספר לקובה</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="kitchen-pattern.css">
+<style>
+  :root { --mustard: #F1B93B; --orange: #E2601E; --brown: #5B2E12; --olive: #6F7F22; --cream: #FBEBC4; --tile: #2F6F73; }
+  body { background: var(--mustard) var(--oilcloth) repeat; background-size: 180px; color: var(--brown); }
+
+  .hero { position: relative; min-height: 100svh; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); align-items: center; gap: 2rem; padding: 4rem clamp(1rem, 4vw, 4rem) 3rem; }
+  .card { position: relative; z-index: 2; background: var(--cream); padding: clamp(1.4rem, 2.5vw, 2.6rem); border-radius: 6px; box-shadow: 0 2px 0 var(--brown), 0 22px 40px rgb(91 46 18 / .35); border-top: 14px solid var(--orange); }
+  .card .who { font-family: "Secular One"; font-size: 1rem; color: var(--orange); }
+  .card h1 { font-family: "Secular One"; font-weight: 400; font-size: clamp(2.4rem, 1.5rem + 2.8vw, 4.4rem); line-height: 1; margin-top: .4rem; }
+  .card h1 span { color: var(--orange); }
+  .card .lead { margin-top: 1rem; font-size: 1.1rem; max-width: 34ch; }
+  .facts { display: flex; gap: 1.6rem; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 2px dashed rgb(91 46 18 / .35); }
+  .facts b { display: block; font-family: "Secular One"; font-weight: 400; font-size: 2.2rem; line-height: 1; color: var(--olive); }
+  .facts span { font-weight: 700; font-size: .9rem; }
+  .buy { margin-top: 1.5rem; display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.2rem; }
+  .btn { display: inline-flex; align-items: center; padding: 1rem 1.6rem; background: var(--orange); color: var(--cream); font-family: "Secular One"; font-size: 1.3rem; line-height: 1; text-decoration: none; border-radius: 6px; box-shadow: 0 4px 0 var(--brown); transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(2px); box-shadow: 0 2px 0 var(--brown); }
+  .btn:active { transform: translateY(4px); box-shadow: none; }
+  .price { font-family: "Secular One"; font-size: 1.8rem; line-height: 1; }
+  .price s { font-size: .6em; opacity: .6; margin-inline-end: .3rem; }
+  .small { margin-top: .6rem; font-size: .85rem; }
+
+  .table { position: relative; display: grid; justify-items: center; gap: .8rem; }
+  .stage { width: 100%; aspect-ratio: 1.05; max-height: 74svh; }
+  .kinds { display: flex; gap: .5rem; background: var(--cream); padding: .4rem; border-radius: 6px; box-shadow: 0 2px 0 var(--brown); }
+  .kind { border: 0; background: transparent; padding: .55rem 1.1rem; border-radius: 4px; font-family: "Secular One"; font-size: 1.05rem; cursor: pointer; transition: background-color .2s, color .2s; }
+  .kind[aria-pressed="true"] { background: var(--brown); color: var(--cream); }
+  .caption { background: var(--brown); color: var(--cream); padding: .3rem .9rem; border-radius: 4px; font-weight: 700; font-size: .9rem; min-height: 1.3em; }
+  .stage__hint { color: var(--cream); background: var(--brown); padding: .2rem .7rem; border-radius: 4px; }
+
+  .next { background: var(--tile); color: var(--cream); padding: 4rem clamp(1rem, 4vw, 4rem); background-image: linear-gradient(rgb(255 255 255 / .12) 2px, transparent 2px), linear-gradient(90deg, rgb(255 255 255 / .12) 2px, transparent 2px); background-size: 60px 60px; }
+  .next h2 { font-family: "Secular One"; font-weight: 400; font-size: clamp(2.2rem, 1.4rem + 3vw, 4.2rem); line-height: 1; }
+  .next p { margin-top: 1rem; max-width: 60ch; font-size: 1.1rem; }
+  .plates { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1.2rem; }
+  .plates li { display: grid; gap: .6rem; justify-items: center; text-align: center; font-weight: 700; font-size: .9rem; }
+  .plates img { aspect-ratio: 1; object-fit: cover; border-radius: 50%; border: 8px solid #fff; box-shadow: 0 0 0 3px #2F4FA0 inset, 0 0 0 3px #2F4FA0, 0 10px 20px rgb(0 0 0 / .3); }
+  .plates span { color: var(--mustard); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; padding-top: 3.2rem; gap: 1rem; }
+    .table { order: -1; }
+    .stage { aspect-ratio: 1.3; max-height: 36svh; }
+    .kinds { margin-top: -.4rem; }
+    .caption { display: none; }
+    .card { padding: 1.1rem 1.2rem; border-top-width: 10px; }
+    .facts { margin-top: .8rem; padding-top: .8rem; }
+    .facts b { font-size: 1.7rem; }
+    .buy { margin-top: .9rem; }
+    .card h1 { font-size: 2rem; }
+    .card .lead { display: none; }
+    .plates { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<nav class="optnav" aria-label="אופציות"><a href="star.html">1 · כוכב</a><a href="kilim.html">2 · שטיח</a><a href="kitchen.html" aria-current="page">3 · מטבח</a></nav>
+<p class="exercise">תרגיל עיצוב אישי · לא האתר הרשמי של רובי מיכאל</p>
+
+<section class="hero">
+  <div class="table">
+    <div class="stage" data-kubbeh data-plate="1" data-shadow=".4" data-span="4.5" data-env=".6">
+      <figure class="stage__fallback"><img src="../assets/img/cover.webp" alt="צלחת קובה" width="1279" height="1920"></figure>
+      <p class="stage__hint">גררו כדי לסובב ←</p>
+    </div>
+    <div class="kinds" role="group" aria-label="בחרו קובה">
+      <button class="kind" data-kind="nablusia" aria-pressed="true" data-caption="קובה נבולסיה · שיעור של 5:50 דקות">נבולסיה</button>
+      <button class="kind" data-kind="selek" aria-pressed="false" data-caption="קובה סלק אדום · שיעור של 3:55 דקות">סלק אדום</button>
+      <button class="kind" data-kind="hamusta" aria-pressed="false" data-caption="קובה חמוסטה · שיעור של 21:30 דקות">חמוסטה</button>
+    </div>
+    <p class="caption" data-kind-caption aria-live="polite">קובה נבולסיה · שיעור של 5:50 דקות</p>
+  </div>
+  <div class="card">
+    <p class="who">בית הספר לקובה של רובי מיכאל</p>
+    <h1>המסע לקובה המושלם <span>מגיע אליכם הביתה</span></h1>
+    <p class="lead">דייקתי את המתכונים שעד היום היו לפי העין, וצילמתי 27 שיעורים שאפשר לבשל איתם במטבח שלכם.</p>
+    <div class="facts">
+      <p><b>27</b><span>שיעורים</span></p>
+      <p><b>4.5</b><span>שעות לימוד</span></p>
+      <p><b>✓</b><span>כשר</span></p>
+    </div>
+    <div class="buy">
+      <a class="btn" href="http://School.rubimichael.co.il">למהירי החלטה</a>
+      <p class="price"><s>₪1589</s>₪985</p>
+    </div>
+    <p class="small">ניתן לפרוס עד 3 תשלומים ללא ריבית</p>
+  </div>
+</section>
+
+<section class="next">
+  <h2>מצאתי את הקובה המושלם.</h2>
+  <p>27 שיעורים מצולמים, מהמבוא לבשר, לבצק ולשומן ועד קובה של יום כיפור. כל שיעור עם מתכון מדויק.</p>
+  <ul class="plates">
+    <li><img src="../assets/img/l05.webp" alt="" loading="lazy" width="640" height="640">קובה סלק אדום<span>3:55</span></li>
+    <li><img src="../assets/img/l12.webp" alt="" loading="lazy" width="640" height="640">קובה נבולסיה<span>5:50</span></li>
+    <li><img src="../assets/img/l10.webp" alt="" loading="lazy" width="640" height="640">קובה חמוסטה<span>21:30</span></li>
+    <li><img src="../assets/img/l06.webp" alt="" loading="lazy" width="640" height="640">קובה כתום<span>4:30</span></li>
+    <li><img src="../assets/img/l20.webp" alt="" loading="lazy" width="640" height="640">קובה חמו<span>13:50</span></li>
+    <li><img src="../assets/img/l15.webp" alt="" loading="lazy" width="640" height="640">קובה תקליט<span>8:10</span></li>
+  </ul>
+</section>
+
+<script type="module" src="../kubbeh3d.js"></script>
+</body>
+</html>

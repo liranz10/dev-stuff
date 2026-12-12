@@ -1,7 +1,7 @@
 // The draggable 3D kubbeh at the centre of the hero.
 // Build: see README (esbuild bundles this file + three into ../kubbeh3d.js).
 import {
-  CanvasTexture, RepeatWrapping, WebGLRenderer, Scene, PerspectiveCamera, SphereGeometry, BufferAttribute, Mesh,
+  CylinderGeometry, TorusGeometry, MeshStandardMaterial, CanvasTexture, RepeatWrapping, WebGLRenderer, Scene, PerspectiveCamera, SphereGeometry, BufferAttribute, Mesh,
   MeshPhysicalMaterial, DirectionalLight, HemisphereLight, PlaneGeometry, ShadowMaterial,
   Group, Color, PMREMGenerator, ACESFilmicToneMapping, PCFShadowMap, SRGBColorSpace,
 } from 'three';
@@ -125,7 +125,7 @@ function grainTexture() {
 
 /* ---------- Boot ---------- */
 const stage = document.querySelector('[data-kubbeh]');
-const buttons = [...document.querySelectorAll('[data-kind]')];
+const buttons = [...document.querySelectorAll('button[data-kind]')];
 const caption = document.querySelector('[data-kind-caption]');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -173,11 +173,26 @@ function start() {
   rim.position.set(3, 1.5, -3);
   scene.add(rim);
 
-  const floor = new Mesh(new PlaneGeometry(12, 12), new ShadowMaterial({ opacity: 0.2 }));
+  const opt = stage.dataset;
+  if (opt.env) scene.environmentIntensity = +opt.env;
+  const floor = new Mesh(new PlaneGeometry(12, 12), new ShadowMaterial({ opacity: opt.shadow ? +opt.shadow : 0.2 }));
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -0.82;
   floor.receiveShadow = true;
   scene.add(floor);
+
+  // optional vintage plate (white, thin blue rim) the kubbeh rests on
+  if (opt.plate) {
+    floor.position.y = -0.95;
+    const china = new MeshStandardMaterial({ color: '#F7F4EC', roughness: 0.25, metalness: 0 });
+    const plate = new Mesh(new CylinderGeometry(2.05, 1.6, 0.1, 128), china);
+    plate.position.y = -0.88; plate.receiveShadow = true; plate.castShadow = true;
+    const rim = new Mesh(new TorusGeometry(1.86, 0.025, 12, 160), new MeshStandardMaterial({ color: '#2F5FA8', roughness: 0.4 }));
+    rim.rotation.x = Math.PI / 2; rim.position.y = -0.825;
+    const well = new Mesh(new CylinderGeometry(1.35, 1.35, 0.012, 96), new MeshStandardMaterial({ color: '#EFEBE0', roughness: 0.3 }));
+    well.position.y = -0.828; well.receiveShadow = true;
+    scene.add(plate, rim, well);
+  }
 
   // geometry: one sphere, three precomputed bodies, morphed on the CPU
   const geo = new SphereGeometry(1, 220, 150);
@@ -220,7 +235,7 @@ function start() {
     camera.aspect = r.width / r.height;
     // keep ~3.7 world units visible across, whatever the stage's shape
     const span = 2 * Math.tan((camera.fov * Math.PI) / 360) * camera.aspect;
-    camera.position.z = Math.max(4.2, 3.7 / span);
+    camera.position.z = Math.max(4.2, (opt.span ? +opt.span : 3.7) / span);
     camera.updateProjectionMatrix();
   }
   new ResizeObserver(resize).observe(stage);
@@ -267,6 +282,8 @@ function start() {
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.kind === name)));
     const btn = buttons.find((b) => b.dataset.kind === name);
     if (caption && btn) caption.textContent = btn.dataset.caption;
+    document.dispatchEvent(new CustomEvent('kubbeh:kind', { detail: name }));
+    document.documentElement.dataset.kind = name;
     wake();
   }
   buttons.forEach((b) => b.addEventListener('click', () => setKind(b.dataset.kind)));
