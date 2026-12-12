@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl" data-kind="nablusia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>אופציה 1 · כוכב · בית הספר לקובה</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  html { --bg: #24120A; --fg: #F6DDB4; --accent: #E8822F; --soft: #3A1E10; }
+  html[data-kind="selek"] { --bg: #4A071E; --fg: #FFD9E3; --accent: #FF6F96; --soft: #640B2A; }
+  html[data-kind="hamusta"] { --bg: #DCD68A; --fg: #262C0C; --accent: #56631A; --soft: #CBC473; }
+  body { background: var(--bg); color: var(--fg); transition: background-color .8s cubic-bezier(.16,1,.3,1), color .8s; }
+
+  .bar { position: absolute; z-index: 10; inset: 3rem clamp(1rem, 4vw, 3rem) auto; display: flex; justify-content: space-between; align-items: center; }
+  .mark { font-family: "Suez One", serif; font-size: 1.35rem; line-height: 1; text-decoration: none; }
+  .mark small { display: block; font-family: "Miriam Libre"; font-size: .78rem; font-weight: 700; opacity: .75; margin-top: .25rem; }
+  .btn { display: inline-flex; align-items: center; gap: .7rem; min-height: 3rem; padding: .8rem 1.4rem; background: var(--fg); color: var(--bg); font-family: "Suez One"; font-size: 1.2rem; line-height: 1; text-decoration: none; transition: background-color .8s, color .8s, gap .3s; }
+  .btn svg { width: 1.2rem; height: 1.2rem; }
+  .btn:hover { gap: 1.1rem; }
+
+  .hero { position: relative; height: 100svh; min-height: 560px; display: flex; flex-direction: column; overflow: hidden; }
+  .center { position: relative; flex: 1; min-height: 0; margin-top: 6.5rem; }
+  .giant {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font-family: "Suez One", serif; font-size: clamp(7rem, 31vw, 32rem); line-height: .8;
+    color: var(--accent); opacity: .9; white-space: nowrap; pointer-events: none;
+    transition: color .8s, opacity .4s, transform .8s cubic-bezier(.16,1,.3,1);
+    }
+  .giant [data-w="nablusia"] { font-size: .66em; }
+  .giant [data-w="hamusta"] { font-size: .76em; }
+  .giant span { display: none; }
+  html[data-kind="nablusia"] .giant [data-w="nablusia"],
+  html[data-kind="selek"] .giant [data-w="selek"],
+  html[data-kind="hamusta"] .giant [data-w="hamusta"] { display: block; animation: rise .8s cubic-bezier(.16,1,.3,1); }
+  @keyframes rise { from { opacity: 0; transform: translateY(8%) scale(.96); } }
+  .stage { position: relative; z-index: 2; width: min(100%, 1100px); height: 100%; margin: 0 auto; }
+
+  .foot { position: relative; z-index: 3; display: grid; gap: .8rem 2rem; padding: 0 clamp(1rem, 4vw, 3rem) 2.6rem; grid-template-columns: 1fr auto 1fr; align-items: end; }
+  .foot h1 { font-family: "Suez One"; font-weight: 400; font-size: clamp(1.7rem, 1rem + 1.6vw, 2.6rem); line-height: 1.05; max-width: 16ch; }
+  .foot h1 small { display: block; font-size: .5em; font-family: "Miriam Libre"; font-weight: 700; margin-top: .35rem; opacity: .85; }
+  .meta { margin-top: .7rem; font-weight: 700; font-size: .95rem; display: flex; gap: 1.2rem; }
+  .meta b { font-family: "Suez One"; font-weight: 400; font-size: 1.6rem; color: var(--accent); transition: color .8s; }
+  .kinds { display: flex; gap: .4rem; padding: .35rem; border: 1.5px solid color-mix(in srgb, var(--fg) 35%, transparent); border-radius: 99px; }
+  .kind { border: 0; background: transparent; padding: .55rem 1.1rem; border-radius: 99px; font-family: "Suez One"; font-size: 1.05rem; cursor: pointer; color: var(--fg); transition: background-color .3s, color .3s; white-space: nowrap; }
+  .kind[aria-pressed="true"] { background: var(--fg); color: var(--bg); }
+  .cta { justify-self: end; text-align: left; }
+  .cta p { font-size: .9rem; font-weight: 700; margin-bottom: .6rem; opacity: .85; }
+  .caption { grid-column: 1 / -1; text-align: center; font-size: .85rem; font-weight: 700; opacity: .8; min-height: 1.3em; }
+
+  .next { padding: 6rem clamp(1rem, 4vw, 3rem); border-top: 1.5px solid color-mix(in srgb, var(--fg) 25%, transparent); }
+  .next h2 { font-family: "Suez One"; font-weight: 400; font-size: clamp(2.4rem, 1.4rem + 4.4vw, 6rem); line-height: 1; max-width: 14ch; }
+  .strip { margin-top: 3rem; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+  .strip li { display: grid; gap: .5rem; font-weight: 700; font-size: .9rem; }
+  .strip img { aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+  .strip span { opacity: .7; font-weight: 400; }
+
+  @media (max-width: 860px) {
+    .bar { top: 2.8rem; }
+    .center { margin-top: 5.2rem; }
+    .giant { font-size: 38vw; align-items: end; }
+    .foot { grid-template-columns: 1fr; justify-items: center; text-align: center; gap: .7rem; padding-bottom: 2.8rem; }
+    .foot h1 { font-size: 1.6rem; margin-inline: auto; }
+    .foot h1 small, .cta p { display: none; }
+    .meta { justify-content: center; }
+    .cta { justify-self: center; text-align: center; }
+    .bar .btn { display: none; }
+    .strip { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<nav class="optnav" aria-label="אופציות"><a href="star.html" aria-current="page">1 · כוכב</a><a href="kilim.html">2 · שטיח</a><a href="kitchen.html">3 · מטבח</a></nav>
+<p class="exercise">תרגיל עיצוב אישי · לא האתר הרשמי של רובי מיכאל</p>
+
+<header class="bar">
+  <a class="mark" href="#">בית הספר לקובה<small>של רובי מיכאל</small></a>
+  <a class="btn" href="http://School.rubimichael.co.il">להרשמה · ₪985 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</header>
+
+<section class="hero">
+  <div class="center">
+    <p class="giant" aria-hidden="true"><span data-w="nablusia">נבולסיה</span><span data-w="selek">סלק</span><span data-w="hamusta">חמוסטה</span></p>
+    <div class="stage" data-kubbeh data-shadow=".45" data-span="3.3" data-env=".5">
+      <figure class="stage__fallback"><img src="../assets/img/cover.webp" alt="צלחת קובה" width="1279" height="1920"></figure>
+      <p class="stage__hint">גררו כדי לסובב ←</p>
+    </div>
+  </div>
+  <div class="foot">
+    <div>
+      <h1>ברוכים הבאים לבית הספר לקובה<small>של רובי מיכאל · המסע לקובה המושלם מגיע אליכם הביתה</small></h1>
+      <p class="meta"><span><b>27</b> שיעורים</span><span><b>4.5</b> שעות לימוד</span></p>
+    </div>
+    <div class="kinds" role="group" aria-label="בחרו קובה">
+      <button class="kind" data-kind="nablusia" aria-pressed="true" data-caption="קובה נבולסיה · שיעור של 5:50 דקות">נבולסיה</button>
+      <button class="kind" data-kind="selek" aria-pressed="false" data-caption="קובה סלק אדום · שיעור של 3:55 דקות">סלק אדום</button>
+      <button class="kind" data-kind="hamusta" aria-pressed="false" data-caption="קובה חמוסטה · שיעור של 21:30 דקות">חמוסטה</button>
+    </div>
+    <div class="cta">
+      <p>ניתן לפרוס עד 3 תשלומים ללא ריבית</p>
+      <a class="btn" href="http://School.rubimichael.co.il">למהירי החלטה <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <p class="caption" data-kind-caption aria-live="polite">קובה נבולסיה · שיעור של 5:50 דקות</p>
+  </div>
+</section>
+
+<section class="next">
+  <h2>מצאתי את הקובה המושלם.</h2>
+  <ul class="strip">
+    <li><img src="../assets/img/l05.webp" alt="" loading="lazy" width="640" height="640">קובה סלק אדום<span>3:55</span></li>
+    <li><img src="../assets/img/l12.webp" alt="" loading="lazy" width="640" height="640">קובה נבולסיה<span>5:50</span></li>
+    <li><img src="../assets/img/l10.webp" alt="" loading="lazy" width="640" height="640">קובה חמוסטה<span>21:30</span></li>
+    <li><img src="../assets/img/l06.webp" alt="" loading="lazy" width="640" height="640">קובה כתום<span>4:30</span></li>
+    <li><img src="../assets/img/l20.webp" alt="" loading="lazy" width="640" height="640">קובה חמו<span>13:50</span></li>
+    <li><img src="../assets/img/l15.webp" alt="" loading="lazy" width="640" height="640">קובה תקליט<span>8:10</span></li>
+  </ul>
+</section>
+
+<script type="module" src="../kubbeh3d.js"></script>
+</body>
+</html>

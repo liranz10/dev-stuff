@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>אופציה 2 · שטיח · בית הספר לקובה</title>
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="kilim-patterns.css">
+<style>
+  :root { --madder: #A3262E; --indigo: #1F2A5C; --saffron: #E2A33A; --wool: #EFE3C8; --umber: #2B1A12; }
+  body { background: var(--indigo) var(--kilim-field) repeat; color: var(--wool); }
+  .serif { font-family: "Frank Ruhl Libre", serif; }
+
+  .rug { position: relative; margin: 3rem clamp(.5rem, 2vw, 1.5rem) 0; background: var(--madder); border: 10px solid var(--umber); box-shadow: 0 0 0 4px var(--saffron), 0 30px 60px rgb(0 0 0 / .45); }
+  .band { height: 40px; background: var(--kilim-band) repeat-x; background-size: 48px 40px; border-block: 4px solid var(--umber); }
+  .fringe { height: 18px; background: repeating-linear-gradient(90deg, var(--wool) 0 3px, transparent 3px 9px); opacity: .85; }
+
+  .hero { position: relative; display: grid; grid-template-columns: 1fr minmax(0, 1.5fr) 1fr; align-items: center; gap: 1rem; padding: 2.5rem clamp(1rem, 3vw, 3rem) 2rem; min-height: calc(100svh - 11rem); }
+  .medal { position: relative; aspect-ratio: 1; width: 100%; max-height: 70svh; margin-inline: auto; }
+  .medal::before { content: ""; position: absolute; inset: 0; background: var(--kilim-medallion) center / contain no-repeat; transform: translateY(-9%) scale(.92); }
+  .stage { position: absolute; inset: -6%; }
+
+  .title h1 { font-family: "Frank Ruhl Libre"; font-weight: 900; font-size: clamp(2.6rem, 1.5rem + 3.4vw, 5.2rem); line-height: .95; letter-spacing: -.01em; }
+  .title h1 em { font-style: normal; color: var(--saffron); display: block; }
+  .title p { margin-top: 1rem; font-size: 1.05rem; max-width: 26ch; }
+  .eyebrow { font-weight: 700; font-size: .85rem; color: var(--saffron); margin-bottom: .8rem; display: flex; align-items: center; gap: .5rem; }
+  .eyebrow::before { content: ""; width: 14px; height: 14px; background: var(--saffron); transform: rotate(45deg); }
+
+  .side { display: grid; gap: 1.4rem; justify-items: start; }
+  .facts { display: grid; grid-template-columns: auto auto; gap: .2rem 1.2rem; align-items: baseline; }
+  .facts dt { order: 2; font-weight: 700; font-size: .9rem; }
+  .facts dd { order: 1; margin: 0; font-family: "Frank Ruhl Libre"; font-weight: 900; font-size: 2.6rem; line-height: 1; color: var(--saffron); }
+  .facts div { display: contents; }
+  .price { font-family: "Frank Ruhl Libre"; font-weight: 900; font-size: 1.1rem; }
+  .price s { opacity: .7; font-weight: 500; margin-inline-end: .5rem; }
+  .price b { font-size: 2.2rem; }
+  .btn { display: inline-flex; align-items: center; gap: .6rem; padding: 1rem 1.6rem; background: var(--saffron); color: var(--umber); font-family: "Frank Ruhl Libre"; font-weight: 900; font-size: 1.3rem; text-decoration: none; clip-path: polygon(14px 0, calc(100% - 14px) 0, 100% 50%, calc(100% - 14px) 100%, 14px 100%, 0 50%); transition: background-color .2s; }
+  .btn:hover { background: var(--wool); }
+  .small { font-size: .85rem; opacity: .9; }
+
+  .kinds { grid-column: 1 / -1; display: flex; justify-content: center; gap: 0; margin-top: .5rem; }
+  .kind { border: 3px solid var(--umber); background: var(--indigo); color: var(--wool); padding: .6rem 1.3rem; font-family: "Frank Ruhl Libre"; font-weight: 900; font-size: 1.1rem; cursor: pointer; margin-inline-start: -3px; transition: background-color .2s, color .2s; }
+  .kind[aria-pressed="true"] { background: var(--saffron); color: var(--umber); }
+  .caption { grid-column: 1 / -1; text-align: center; font-weight: 700; font-size: .9rem; min-height: 1.3em; }
+  .stage__hint { color: var(--wool); }
+
+  .next { background: var(--wool); color: var(--umber); padding: 4rem clamp(1rem, 3vw, 3rem); }
+  .next h2 { font-family: "Frank Ruhl Libre"; font-weight: 900; font-size: clamp(2.2rem, 1.4rem + 3vw, 4.2rem); line-height: 1; color: var(--madder); }
+  .next p { margin-top: 1rem; max-width: 60ch; font-size: 1.1rem; }
+  .tiles { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(6, 1fr); gap: 1rem; }
+  .tiles li { display: grid; gap: .5rem; font-weight: 700; font-size: .9rem; }
+  .tiles img { aspect-ratio: 1; object-fit: cover; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .tiles span { color: var(--madder); }
+
+  @media (max-width: 860px) {
+    .rug { border-width: 6px; }
+    .hero { grid-template-columns: 1fr; text-align: center; padding-top: 1.5rem; gap: .6rem; }
+    .title p:not(.eyebrow) { display: none; }
+    .title h1 { font-size: 2.4rem; }
+    .eyebrow { justify-content: center; }
+    .medal { width: min(78%, 330px); order: 2; }
+    .title { order: 1; }
+    .kinds { order: 3; margin-top: 0; }
+    .kind { padding: .5rem .9rem; font-size: 1rem; }
+    .caption { order: 5; }
+    .side { order: 4; justify-items: center; gap: .6rem; }
+    .facts, .side .small { display: none; }
+    .side { grid-template-columns: auto auto; align-items: center; }
+    .facts { justify-content: center; }
+    .tiles { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+<nav class="optnav" aria-label="אופציות"><a href="star.html">1 · כוכב</a><a href="kilim.html" aria-current="page">2 · שטיח</a><a href="kitchen.html">3 · מטבח</a></nav>
+<p class="exercise">תרגיל עיצוב אישי · לא האתר הרשמי של רובי מיכאל</p>
+
+<main class="rug">
+  <div class="fringe" aria-hidden="true"></div>
+  <div class="band" aria-hidden="true"></div>
+  <section class="hero">
+    <div class="title">
+      <p class="eyebrow">בית הספר לקובה של רובי מיכאל</p>
+      <h1>המסע לקובה המושלם <em>מגיע אליכם הביתה</em></h1>
+      <p>ברוכים הבאים לבית הספר לקובה. דייקתי את המתכונים שעד היום היו לפי העין.</p>
+    </div>
+    <div class="medal">
+      <div class="stage" data-kubbeh data-shadow=".35" data-span="3.6" data-env=".55">
+        <figure class="stage__fallback"><img src="../assets/img/cover.webp" alt="צלחת קובה" width="1279" height="1920"></figure>
+        <p class="stage__hint">גררו כדי לסובב ←</p>
+      </div>
+    </div>
+    <div class="side">
+      <dl class="facts">
+        <div><dt>שיעורים</dt><dd>27</dd></div>
+        <div><dt>שעות לימוד</dt><dd>4.5</dd></div>
+      </dl>
+      <p class="price"><s>₪1589</s><b>₪985</b></p>
+      <a class="btn" href="http://School.rubimichael.co.il">למהירי החלטה</a>
+      <p class="small">ניתן לפרוס עד 3 תשלומים ללא ריבית · כשר</p>
+    </div>
+    <div class="kinds" role="group" aria-label="בחרו קובה">
+      <button class="kind" data-kind="nablusia" aria-pressed="true" data-caption="קובה נבולסיה · שיעור של 5:50 דקות">נבולסיה</button>
+      <button class="kind" data-kind="selek" aria-pressed="false" data-caption="קובה סלק אדום · שיעור של 3:55 דקות">סלק אדום</button>
+      <button class="kind" data-kind="hamusta" aria-pressed="false" data-caption="קובה חמוסטה · שיעור של 21:30 דקות">חמוסטה</button>
+    </div>
+    <p class="caption" data-kind-caption aria-live="polite">קובה נבולסיה · שיעור של 5:50 דקות</p>
+  </section>
+  <div class="band" aria-hidden="true"></div>
+  <section class="next">
+    <h2>מצאתי את הקובה המושלם.</h2>
+    <p>27 שיעורים מצולמים, מהמבוא לבשר, לבצק ולשומן ועד קובה של יום כיפור. כל שיעור עם מתכון מדויק.</p>
+    <ul class="tiles">
+      <li><img src="../assets/img/l05.webp" alt="" loading="lazy" width="640" height="640">קובה סלק אדום<span>3:55</span></li>
+      <li><img src="../assets/img/l12.webp" alt="" loading="lazy" width="640" height="640">קובה נבולסיה<span>5:50</span></li>
+      <li><img src="../assets/img/l10.webp" alt="" loading="lazy" width="640" height="640">קובה חמוסטה<span>21:30</span></li>
+      <li><img src="../assets/img/l06.webp" alt="" loading="lazy" width="640" height="640">קובה כתום<span>4:30</span></li>
+      <li><img src="../assets/img/l20.webp" alt="" loading="lazy" width="640" height="640">קובה חמו<span>13:50</span></li>
+      <li><img src="../assets/img/l15.webp" alt="" loading="lazy" width="640" height="640">קובה תקליט<span>8:10</span></li>
+    </ul>
+  </section>
+  <div class="band" aria-hidden="true"></div>
+  <div class="fringe" aria-hidden="true"></div>
+</main>
+
+<script type="module" src="../kubbeh3d.js"></script>
+</body>
+</html>
