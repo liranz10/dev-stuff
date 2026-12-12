@@ -1,6 +1,4 @@
 (() => {
-  'use strict';
-
   /* ---------- Course data (copy and lengths from the current site) ---------- */
   const groups = [
     { name: 'מבואות', lessons: [
@@ -42,66 +40,86 @@
     ]},
   ];
 
+  // lessons that the 3D kubbeh can show
+  const spin = { 'קובה סלק אדום': 'selek', 'קובה נבולסיה': 'nablusia' };
+  const spinPrefix = [['קובה חמוסטה', 'hamusta']];
+  const kindOf = (t) => spin[t] || (spinPrefix.find(([p]) => t.startsWith(p)) || [])[1];
+  const mins = (ls) => Math.round(ls.reduce((a, [, l]) => { const [m, s] = l.split(':').map(Number); return a + m + s / 60; }, 0));
+
   const mount = document.querySelector('[data-course]');
   if (mount) {
     let n = 0;
     const frag = document.createDocumentFragment();
-    groups.forEach((g, gi) => {
-      const box = document.createElement('div');
-      box.className = 'toc__group';
-      box.innerHTML = `
-        <h3 class="toc__name hand" id="g${gi}">${g.name}<svg class="ink-u" viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><use href="#u1" class="draw"/></svg></h3>
-        <ol class="toc__list" aria-labelledby="g${gi}"></ol>`;
-      const list = box.querySelector('ol');
-      g.lessons.forEach(([title, len], li) => {
+    groups.forEach((g) => {
+      const box = document.createElement('article');
+      box.className = 'group weave';
+      box.innerHTML = `<header class="group__head"><h3>${g.name}</h3><span>${g.lessons.length} שיעורים · ${mins(g.lessons)} דקות</span></header><ol></ol>`;
+      const ol = box.querySelector('ol');
+      g.lessons.forEach(([title, len]) => {
         n += 1;
         const id = String(n).padStart(2, '0');
-        const row = document.createElement('li');
-        row.className = 'toc__row';
-        row.style.setProperty('--tilt', `${(n * 37 % 7) - 3}deg`);
-        row.innerHTML = `
-          <span class="toc__snap"><img src="assets/img/l${id}.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
-          <span class="toc__title">${title}</span>
-          <span class="toc__dots" aria-hidden="true"></span>
-          <span class="toc__len hand"><span class="sr">אורך השיעור: </span>${len}</span>`;
-        list.appendChild(row);
+        const kind = kindOf(title);
+        const li = document.createElement('li');
+        li.className = 'lesson';
+        li.innerHTML = `
+          <span class="lesson__n">${n}</span>
+          <span class="lesson__img"><img src="assets/img/l${id}.webp" alt="" width="640" height="640" loading="lazy" decoding="async"></span>
+          <span class="lesson__t">${title}${kind ? `<button type="button" class="lesson__spin" data-show-kind="${kind}">לסובב בתלת־ממד</button>` : ''}</span>
+          <span class="lesson__len"><span class="sr">אורך השיעור: </span>${len}</span>`;
+        ol.appendChild(li);
       });
       frag.appendChild(box);
     });
     mount.appendChild(frag);
   }
 
-  /* ---------- Ink: strokes draw as each section arrives ---------- */
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets = document.querySelectorAll('[data-reveal], [data-fixes], .toc__group');
-  if ('IntersectionObserver' in window && !reduce) {
-    document.documentElement.classList.add('ink');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-      });
-    }, { rootMargin: '0px 0px -18% 0px' });
-    targets.forEach((t) => io.observe(t));
-  }
+  // "rotate in 3D" from a lesson: jump to the hero and switch the kubbeh
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-show-kind]');
+    if (!b) return;
+    const k = document.querySelector(`button.kind[data-kind="${b.dataset.showKind}"]`);
+    document.getElementById('top').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    if (k) setTimeout(() => k.click(), 350);
+  });
 
-  /* ---------- Mobile register sticker: only once the hero buttons are gone ---------- */
-  const mcta = document.querySelector('.mobile-cta');
-  const heroActs = document.querySelector('.hero__actions');
-  if (mcta && heroActs && 'IntersectionObserver' in window) {
-    new IntersectionObserver(([e]) => {
-      mcta.classList.toggle('show', !e.isIntersecting && e.boundingClientRect.top < 0);
-    }).observe(heroActs);
-  } else if (mcta) { mcta.classList.add('show'); }
+  /* ---------- Weaving reveal ---------- */
+  const woven = document.querySelectorAll('.weave');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+    }), { rootMargin: '0px 0px -12% 0px' });
+    woven.forEach((el) => io.observe(el));
+  } else woven.forEach((el) => el.classList.add('in'));
+
+  /* ---------- Thread (scroll progress) + dock ---------- */
+  const thread = document.querySelector('.thread span');
+  const dock = document.querySelector('[data-dock]');
+  const heroCta = document.querySelector('.hero .btn');
+  const foot = document.querySelector('.foot');
+  let ticking = false;
+  const onScroll = () => {
+    ticking = false;
+    const h = document.documentElement.scrollHeight - innerHeight;
+    if (thread) thread.style.setProperty('--p', h > 0 ? (scrollY / h).toFixed(4) : 0);
+    if (dock && heroCta) {
+      const past = heroCta.getBoundingClientRect().bottom < 0;
+      const atFoot = foot && foot.getBoundingClientRect().top < innerHeight - 40;
+      dock.classList.toggle('is-on', past && !atFoot);
+    }
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  onScroll();
 
   /* ---------- Teaser player ---------- */
   const dlg = document.querySelector('[data-player]');
   const frame = document.querySelector('[data-player-frame]');
-  document.querySelectorAll('[data-teaser]').forEach((b) => {
-    b.addEventListener('click', () => {
+  const teaser = document.querySelector('[data-teaser]');
+  if (dlg && frame && teaser) {
+    teaser.addEventListener('click', () => {
       frame.innerHTML = '<iframe src="https://player.vimeo.com/video/1000718231?autoplay=1&title=0&byline=0&portrait=0" title="טיזר בית הספר לקובה" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>';
       dlg.showModal();
     });
-  });
-  dlg.addEventListener('close', () => { frame.innerHTML = ''; });
-  dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener('close', () => { frame.innerHTML = ''; });
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+  }
 })();
