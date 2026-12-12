@@ -198,90 +198,133 @@ html { scrollbar-color: var(--ink) var(--cover-deep); }
 
 /* ============ Hero ============ */
 .hero {
-  display: grid; gap: calc(var(--line) * 1) var(--gap);
-  grid-template-areas: "label" "title" "note" "stats" "actions" "photo";
+  display: grid;
+  gap: calc(var(--line) * .6) var(--gap);
+  grid-template-areas: "label" "title" "stage" "kinds" "caption" "side" "note";
 }
 .label {
   grid-area: label; justify-self: start;
-  display: grid; gap: .25rem;
-  padding: .7rem 1.1rem .75rem;
-  min-width: 15rem;
+  display: grid; gap: .2rem;
+  padding: .55rem 1rem .6rem;
+  min-width: 13rem;
   background: #fff;
   border: 2px solid var(--ink);
   border-radius: 10px;
   box-shadow: inset 0 0 0 4px #fff, inset 0 0 0 5px rgb(43 63 160 / .35);
-  font-family: var(--hand); font-size: 1.2rem; color: var(--ink); line-height: 1.5;
+  font-family: var(--hand); font-size: 1.1rem; color: var(--ink); line-height: 1.45;
   transform: rotate(.8deg);
 }
-.label span { font-family: var(--typed); font-weight: 700; font-size: .85rem; color: var(--type); margin-inline-end: .4rem; }
+.label span { font-family: var(--typed); font-weight: 700; font-size: .82rem; color: var(--type); margin-inline-end: .4rem; }
 .stamp {
-  position: absolute; inset-inline-end: 0; top: calc(var(--line) * 1);
+  position: absolute; inset-inline-end: 0; top: 0;
   display: grid; place-items: center;
-  width: 5.2rem; aspect-ratio: 1; border-radius: 50%;
+  width: 4.6rem; aspect-ratio: 1; border-radius: 50%;
   border: 3px double var(--red);
   color: var(--red);
-  font-family: var(--typed); font-weight: 700; font-size: 1.4rem;
+  font-family: var(--typed); font-weight: 700; font-size: 1.25rem;
   transform: rotate(14deg);
   opacity: .85;
   mix-blend-mode: multiply;
 }
-.hero__title {
-  grid-area: title;
-  font-weight: 600;
-  line-height: 1.12;
-  font-size: clamp(2.6rem, 1.4rem + 6vw, 5.4rem);
-}
+.hero__title { grid-area: title; font-weight: 600; line-height: 1.12; font-size: clamp(2.3rem, 1.2rem + 5vw, 4.6rem); }
 .hero__title > span { display: block; width: fit-content; position: relative; }
-.hero__l1 { font-size: .62em; font-weight: 500; }
-.hero__l2 { margin-block: .05em .25em; }
-.hero__l3 { font-size: .7em; }
+.hero__l1 { font-size: .6em; font-weight: 500; }
+.hero__l2 { margin-block: 0 .22em; }
+.hero__l3 { font-size: .66em; }
 
-.photo {
+/* the stage: the kubbeh lies on the page */
+.stage {
+  grid-area: stage;
   position: relative;
-  display: block;
-  background: #fff;
-  padding: .55rem .55rem 2.6rem;
-  box-shadow: 0 2px 3px rgb(0 0 0 / .12), 0 18px 30px -18px rgb(0 0 0 / .55);
-  transform: rotate(var(--r, -3deg));
+  width: 100%;
+  aspect-ratio: 1 / .78;
+  margin-inline: auto;
+  cursor: grab;
+  touch-action: pan-y;
+  border-radius: 12px;
 }
-.photo::before { /* masking tape */
-  content: ""; position: absolute; top: -.9rem; left: 50%; width: 6.5rem; height: 1.8rem;
-  translate: -50% 0; rotate: 4deg;
-  background: var(--tape);
-  box-shadow: 0 1px 2px rgb(0 0 0 / .08);
-  z-index: 2;
+.stage.is-grabbing { cursor: grabbing; }
+.stage:focus-visible { outline-offset: -6px; }
+.stage__canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage__fallback { position: absolute; inset: 6% 18%; --r: -2.5deg; }
+.stage__fallback img { object-position: 50% 62%; }
+.stage.is-3d .stage__fallback { display: none; }
+.stage__hint {
+  position: absolute; bottom: 4%; inset-inline-start: 4%;
+  display: none; align-items: center; gap: .4rem;
+  font-size: 1.15rem; color: var(--ink); pointer-events: none;
+  transform: rotate(-3deg);
+  transition: opacity .5s var(--ease);
 }
-.photo img { width: 100%; height: 100%; object-fit: cover; }
-.photo--hero { grid-area: photo; --r: -2.5deg; justify-self: center; width: min(100%, 26rem); aspect-ratio: 4 / 5; }
-.photo--hero img { object-position: 50% 62%; }
+.stage__hint svg { width: 3.2rem; height: 1.6rem; color: var(--red); }
+.stage.is-3d .stage__hint { display: flex; }
+.stage.was-dragged .stage__hint { opacity: 0; }
 
-.hero__note { grid-area: note; position: relative; font-size: 1.35rem; line-height: 1.5; max-width: 19ch; transform: rotate(-1.5deg); }
+.kinds { grid-area: kinds; display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.kind {
+  display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 2.75rem; padding: .3rem .85rem .35rem;
+  font-family: var(--hand); font-weight: 600; font-size: 1.08rem; color: var(--ink); white-space: nowrap;
+  background: #fff;
+  border: 2px solid rgb(43 63 160 / .35);
+  border-radius: 1.4rem 1.2rem 1.5rem 1.1rem;
+  cursor: pointer;
+  transition: border-color .2s, transform .35s var(--ease), background-color .2s;
+}
+.kind:hover { border-color: var(--ink); transform: rotate(-2deg); }
+.kind[aria-pressed="true"] { border-color: var(--red); background: var(--hl); color: var(--type); }
+.kind__dot { width: .9rem; height: .9rem; border-radius: 50%; box-shadow: inset 0 -2px 3px rgb(0 0 0 / .25); }
+.kind__dot--brown { background: #A0602A; }
+.kind__dot--beet { background: #A3173F; }
+.kind__dot--semolina { background: #EADBAE; }
+.kinds__caption { grid-area: caption; text-align: center; font-weight: 700; font-size: .95rem; min-height: var(--line); }
+.js .kinds__caption:empty { visibility: hidden; }
+
+.hero__side { grid-area: side; display: grid; gap: calc(var(--line) * 1); justify-items: start; }
+.hero__note { grid-area: note; position: relative; font-size: 1.3rem; line-height: 1.5; max-width: 19ch; transform: rotate(-1.5deg); }
 .arrow { display: none; }
 
-.hero__stats { grid-area: stats; display: flex; gap: .8rem calc(var(--line) * 1.5); flex-wrap: wrap; align-items: flex-end; }
-.hero__stats > div { display: flex; flex-direction: column; }
-.hero__stats dd { font-size: 2.6rem; font-weight: 700; line-height: 1.2; }
+.hero__stats { display: flex; gap: .8rem calc(var(--line) * 1.5); flex-wrap: wrap; align-items: flex-end; }
+.hero__stats > div { display: flex; flex-direction: column-reverse; }
+.hero__stats dd { font-size: 2.5rem; font-weight: 700; line-height: 1.2; }
 .hero__stats dt { font-size: .95rem; font-weight: 700; }
 .circled { position: relative; display: inline-block; padding-inline: .3em; }
 .circled svg, .gift svg, .price__num svg { position: absolute; inset: -.18em -.35em; width: calc(100% + .7em); height: calc(100% + .36em); overflow: visible; }
 
-.hero__actions { grid-area: actions; display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; }
 
-@media (min-width: 820px) {
+@media (max-width: 899px) {
+  .hero__note { display: none; }
+  .hero__side { display: flex; flex-direction: column-reverse; align-items: center; gap: calc(var(--line) * 1); }
+  .stage { aspect-ratio: 1 / .7; }
+  .kind { font-size: 1rem; padding: .25rem .7rem .3rem; min-height: 2.5rem; }
+  .label { min-width: 0; font-size: 1rem; padding: .4rem .8rem; }
+  .hero { gap: calc(var(--line) * .45) var(--gap); }
+  .hero__side { justify-items: center; text-align: center; }
+  .hero__stats { justify-content: center; }
+  .hero__actions { justify-content: center; }
+}
+
+@media (min-width: 900px) {
   .hero {
-    grid-template-columns: 1.15fr .85fr;
+    grid-template-columns: minmax(0, .8fr) minmax(0, 2fr) minmax(0, .75fr);
     grid-template-areas:
-      "label  photo"
-      "title  photo"
-      "stats  photo"
-      "actions note";
-    align-items: start;
+      "label  label   label"
+      "title  title   title"
+      "side   stage   note"
+      "side   kinds   note"
+      "side   caption note";
+    align-items: center;
   }
-  .photo--hero { width: 100%; margin-top: calc(var(--line) * 1.5); }
-  .hero__note { justify-self: center; margin-top: .5rem; }
-  .arrow { display: block; position: absolute; width: 5.5rem; height: 3.7rem; top: -3.6rem; inset-inline-end: -1.2rem; overflow: visible; }
+  .label { position: absolute; top: 0; inset-inline-start: 0; }
+  .stamp { inset-inline-end: 0; }
+  .hero__title { justify-self: center; text-align: center; margin-top: .4rem; }
+  .hero__title > span { margin-inline: auto; }
+  .stage { aspect-ratio: 1 / .66; margin-block: -2.2rem -.8rem; }
+  .hero__side { align-self: center; }
+  .hero__note { justify-self: center; align-self: center; }
+  .arrow { display: block; position: absolute; width: 5rem; height: 3.4rem; top: -3.4rem; inset-inline-start: -1.6rem; overflow: visible; transform: scaleX(-1); }
   .arrow .draw { stroke: var(--ink); stroke-width: 2.6; }
-  .stamp { inset-inline-end: auto; inset-inline-start: 46%; top: 0; }
 }
 
 /* ============ About ============ */

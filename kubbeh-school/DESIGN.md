@@ -35,6 +35,12 @@ The page is one object: Grandma Jamila's recipe notebook, which Rubi took and co
 - **Table of contents**: lessons as notebook lines with a small taped photo, typed title, dotted leader and handwritten time.
 - **Highlight**: an uneven highlighter stroke behind text (`.hl`, `.hl-swipe`).
 
+## The hero: a 3D kubbeh at the centre
+
+- At the centre of the first screen sits a 3D kubbeh lying on the notebook page, with a soft shadow on the grid. It spins with drag (with momentum) and with the arrow keys, turns idly and turns a little with scroll.
+- Three types, switched with buttons below it: **נבולסיה** (a brown fried torpedo with a bulgur crust), **סלק אדום** (a glossy burgundy ball), **חמוסטה** (light semolina, slightly flattened, with a seam). The switch morphs shape, colour and texture in 0.85s with a small "puff". The caption shows the matching lesson and its length.
+- Built with three.js: one sphere geometry, three precomputed bodies, noise-based vertex colours and a bump map of grains. Without WebGL, the cover photo is shown instead.
+
 ## Motion
 
 - Signature: **the red-pen correction** in the recipe book section. A strike through "כמה שצריך / לפי העין / קצת" draws in, then the exact amount is written in red, line after line. The amounts are illustrative and labelled as such.

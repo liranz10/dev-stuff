@@ -55,28 +55,43 @@
       <span class="hero__l3">של רובי מיכאל</span>
     </h1>
 
-    <figure class="photo photo--hero">
-      <img src="assets/img/cover.webp" width="1279" height="1920" alt="צלחת קובה חמוסטה עם חומוס גרגירים, ולידה כדור קובה פתוח" fetchpriority="high">
-    </figure>
+    <div class="stage" data-kubbeh aria-describedby="kind-caption">
+      <figure class="photo photo--hero stage__fallback">
+        <img src="assets/img/cover.webp" width="1279" height="1920" alt="צלחת קובה חמוסטה עם חומוס גרגירים, ולידה כדור קובה פתוח" fetchpriority="high">
+      </figure>
+      <p class="stage__hint hand" aria-hidden="true">
+        <svg viewBox="0 0 80 40"><path d="M6 22 C 22 6 56 6 72 20 M64 10 L73 21 L60 25" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        גררו כדי לסובב
+      </p>
+    </div>
+
+    <div class="kinds" role="group" aria-label="בחרו קובה">
+      <button type="button" class="kind" data-kind="nablusia" aria-pressed="true" data-caption="קובה נבולסיה · מטוגן · שיעור של 5:50 דקות"><span class="kind__dot kind__dot--brown"></span>נבולסיה</button>
+      <button type="button" class="kind" data-kind="selek" aria-pressed="false" data-caption="קובה סלק אדום · שיעור של 3:55 דקות"><span class="kind__dot kind__dot--beet"></span>סלק אדום</button>
+      <button type="button" class="kind" data-kind="hamusta" aria-pressed="false" data-caption="קובה חמוסטה · שיעור של 21:30 דקות"><span class="kind__dot kind__dot--semolina"></span>חמוסטה</button>
+    </div>
+    <p class="kinds__caption" id="kind-caption" data-kind-caption aria-live="polite">קובה נבולסיה · מטוגן · שיעור של 5:50 דקות</p>
 
     <p class="hero__note hand">המסע לקובה המושלם מגיע אליכם הביתה
       <svg class="arrow" viewBox="0 0 120 80" aria-hidden="true"><path pathLength="1" class="draw" d="M112 8 C 80 6 44 18 28 62"/><path pathLength="1" class="draw draw--2" d="M15 48 L28 64 L42 53"/></svg>
     </p>
 
+    <div class="hero__side">
     <dl class="hero__stats">
       <div>
-        <dd class="hand"><span class="circled">27<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" class="draw" d="M105 6 C160 4 196 22 194 50 C192 80 150 96 98 94 C44 92 6 78 7 50 C8 24 48 7 116 10"/></svg></span></dd>
         <dt>מספר השיעורים</dt>
+        <dd class="hand"><span class="circled">27<svg viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" class="draw" d="M105 6 C160 4 196 22 194 50 C192 80 150 96 98 94 C44 92 6 78 7 50 C8 24 48 7 116 10"/></svg></span></dd>
       </div>
       <div>
-        <dd class="hand">4.5 שעות</dd>
         <dt>שעות לימוד</dt>
+        <dd class="hand">4.5 שעות</dd>
       </div>
     </dl>
 
     <div class="hero__actions">
       <a class="sticker sticker--big" href="http://School.rubimichael.co.il">למהירי החלטה</a>
       <a class="pencil hand" href="#course">מה לומדים ?</a>
+    </div>
     </div>
   </section>
 
@@ -247,5 +262,6 @@
 </dialog>
 
 <script src="main.js" defer></script>
+<script type="module" src="kubbeh3d.js"></script>
 </body>
 </html>
