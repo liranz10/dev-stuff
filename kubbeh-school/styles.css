@@ -460,3 +460,6 @@ main { overflow-x: clip; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* ============ Exercise notice ============ */
+.exercise { position: fixed; z-index: 60; bottom: .6rem; left: 50%; translate: -50% 0; margin: 0; padding: .3rem .9rem; border-radius: 99px; background: var(--broth); color: var(--semolina); font-size: .78rem; font-weight: 700; white-space: nowrap; box-shadow: 0 6px 18px -8px rgb(0 0 0 / .6); pointer-events: none; }
