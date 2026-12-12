@@ -1,43 +1,48 @@
-# Design: בית הספר לקובה, "Three soups"
+# Design: בית הספר לקובה, "Grandma Jamila's notebook"
 
-The page is a pot of kubbeh soups. Each chapter is a field of one soup's colour, joined to the previous one by a liquid wave edge, and it "pours" in (fills from below) as it enters the viewport. The energy references koffiracha.com (giant condensed type, moving ribbons, total colour commitment). The world, palette and content belong to kubbeh.
+The page is one object: Grandma Jamila's recipe notebook, which Rubi took and corrected. Her ballpoint "by eye" handwriting meets his precise red pen. That is the product's promise: from "by eye" to an exact recipe. Replaces the "three soups" direction, which the user rejected as generic AI-looking. Never return to saturated colour fields, giant condensed type, pills or marquees.
 
-## Colour (Drenched: each soup owns a whole region)
+## Material and colour
 
-| Token | Hex | Soup | Text on it |
-|---|---|---|---|
-| `--beet` | #7E0F33 | Red beet kubbeh (hero, price) | `--semolina`, highlight `--hamusta` |
-| `--pumpkin` | #F06A1D | Orange/pumpkin kubbeh (about, footer) | `--broth`, large accents `--beet` |
-| `--mint` | #8FC15C | Mint and garlic kubbeh (school) | `--broth`, accent `--beet` |
-| `--hamusta` | #F5C92B | Hamusta (course, ribbon) | `--broth` |
-| `--broth` | #1C0A0E | Dark broth (FAQ, bar, buttons) | `--semolina`, highlight `--hamusta` |
-| `--semolina` | #F7E6BE | Kubbeh dough | Text on beet and broth only, never a background field |
+| Token | Hex | Role |
+|---|---|---|
+| `--cover` | #1F3A93 | Notebook cover: page background, back cover (footer) |
+| `--paper` | #FDFDFB | The page (white, not cream) |
+| `--grid` | #CFE0F2 | 28px grid squares (`--line`) |
+| `--margin-line` | #EE7F78 | Red margin line on the right (RTL) |
+| `--ink` | #2B3FA0 | Ballpoint blue: headings, handwritten notes, times |
+| `--red` | #D3242C | Rubi's red pen: underlines, circles, strikes, corrections |
+| `--type` | #1E2233 | Typed text |
+| `--hl` | #FFF06A | Highlighter, sticker buttons |
+| `--pink` / `--green` / `--blue` | #FF9EC0 / #A6E58A / #9FD3FF | Sticky-note tabs only |
+| `--tape` | rgb(236 222 178 / .78) | Masking tape on photos |
 
-Rule: never put `--semolina` text on pumpkin, mint or hamusta.
+## Type: two voices
 
-## Type
-
-- Display: **Karantina 700** (Hebrew, condensed), self-hosted in `assets/fonts`. Line-height 0.74–0.9. The giant words ("קובה", "985") run 19–44vw.
-- Body: **Assistant** (variable 200–800), 1.06–1.22rem, line-height 1.6, measure ≤ 62ch.
-- Labels and buttons use Karantina. Numerals are tabular.
+- **Jamila's hand / headings**: Playpen Sans Hebrew (300–800, Hebrew cursive), `.hand` class, always ballpoint blue (red only for corrections).
+- **Rubi's typed text**: Miriam Libre (400–700). Body is 1.0625rem with line-height 28px, sitting on the grid.
+- No other faces.
 
 ## Components
 
-- **Pill**: fully rounded, Karantina, variants `hamusta` (primary on beet), `ink` (primary on light soups), `semolina` (bar), `line`. On hover it lifts 3px and tilts -1.5°.
-- **Bar**: a floating broth-black pill fixed at the top, readable over every soup. It holds the wordmark, nav (≥900px) and a register pill with the price.
-- **Ribbon**: a hamusta strip with 3px broth borders, tilted -1.6°, carrying kubbeh names with beet dots between them. Loops every 38s.
-- **Bowl**: a curriculum group card in its own soup colour, with a deep rounded bottom (`border-radius: 32px 32px 46% 46% / 32px 32px 90px 90px`).
-- **Lesson disc**: the lesson photo in a circle with a 4px rim; on hover it rotates -10°.
-- **Sticker**: a rotated circular badge ("כשר", "מתנה").
-- **FAQ**: native `details`. The plus button is drawn with gradients and rotates 135° when open.
+- **Sheet**: the page itself. Grid background, margin line, page-stack shadow, spiral wire along the top.
+- **Sticker**: a primary button. A yellow sticker tilted -2° with a curled corner; it straightens and lifts on hover. Text in Miriam Libre bold.
+- **Pencil link**: handwriting with a wavy underline.
+- **Photo**: a white print border with masking tape on top, tilted via `--r`.
+- **Label**: the notebook name label (שם / מקצוע). **Stamp**: a red double ring ("כשר").
+- **Ink strokes** (`.draw`): hand-drawn underlines, circles, strikes and arrows as SVG with `pathLength=1`. No `vector-effect` (it breaks drawing in Chrome).
+- **Tabs**: sticky notes sticking out of the left edge of the page (≥1180px). On mobile a register sticker appears instead, only after scrolling past the hero buttons.
+- **Table of contents**: lessons as notebook lines with a small taped photo, typed title, dotted leader and handwritten time.
+- **Highlight**: an uneven highlighter stroke behind text (`.hl`, `.hl-swipe`).
 
 ## Motion
 
-- Signature: **the pour**. A section waits in the previous soup's colour, then its own colour rises from below (0.9s, ease-out-expo), its wave edge appears and its content fades up. It only runs with JS; without JS or with reduced motion everything is shown poured.
-- Wave edges slosh sideways (7s loop). Follower counters count up once.
-- `prefers-reduced-motion` turns off every animation and transition.
+- Signature: **the red-pen correction** in the recipe book section. A strike through "כמה שצריך / לפי העין / קצת" draws in, then the exact amount is written in red, line after line. The amounts are illustrative and labelled as such.
+- As each section arrives, its ink draws in (underlines, circles, strikes) and the highlighter sweeps.
+- Without JS or with `prefers-reduced-motion`, everything is shown finished.
 
 ## Layout
 
-- `.wrap` = min(1240px, 100% − 2×gutter). Section padding is `--space` (4.5–9rem).
-- Mobile first. Two-column splits from 900px. Lesson grid: 2 columns, 3 from 640px, 4 from 1000px.
+- The sheet is up to 1000px wide on a cover background. The margin line sits 2.2–5.5rem from the right; content starts after it.
+- Vertical rhythm is in multiples of `--line` (28px). Section padding is 3 lines.
+- Two-column splits from 820px.
